@@ -8,13 +8,13 @@ import org.testng.annotations.BeforeClass;
 import pojo.user.User;
 
 import static utility.TrelloConfig.*;
-import static utility.TrelloRestClient.*;
+import static utility.TrelloRestClient.sendDeleteBoardByIdRequest;
+import static utility.TrelloRestClient.sendGetCurrentUserDetailsRequest;
 
 public abstract class BaseTest {
 
     @BeforeClass
-    public static void setup(){
-
+    public static void setup() {
         RestAssured.requestSpecification = new RequestSpecBuilder()
                 .setBaseUri(baseUrl)
                 .addQueryParam("token", token)
@@ -23,20 +23,17 @@ public abstract class BaseTest {
                 .build();
 
         RestAssured.responseSpecification = new ResponseSpecBuilder()
-//                .expectStatusCode(200)
+                .expectStatusCode(200)
                 .build();
     }
 
-@AfterClass
-    public void cleanWorkspace(){
-
+    @AfterClass
+    public void cleanWorkspace() {
         User user = sendGetCurrentUserDetailsRequest().as(User.class);
-
-        while(user.idBoards.size()>1){
+        while (user.idBoards.size() > 1) {
             sendDeleteBoardByIdRequest(user.idBoards.get(1));
             user.idBoards.remove(1);
         }
-        user = null;
     }
 
 }

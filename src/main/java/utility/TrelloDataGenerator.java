@@ -8,6 +8,7 @@ import java.lang.reflect.Field;
 import java.util.Random;
 
 public class TrelloDataGenerator {
+
     private static Random random = new Random();
     private static int boardNameLimit = 20;
     Class<LabelNames> boardBackgroundNames = LabelNames.class;
