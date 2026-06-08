@@ -11,19 +11,18 @@ public class BoardUpdateTest  extends BaseTest {
     TrelloDataGenerator generator = new TrelloDataGenerator();
 
     @Test
-    public void UpdateBoardName() {
+    public void boardNameCanBeChangedToOtherValidName() {
         String boardName = generator.generateRandomName();
         String newBoardName = generator.generateRandomName();
-
         BoardDetails board = sendCreateBoardRequest(boardName).as(BoardDetails.class);
         BoardDetails updatedBoard = sendUpdateBoardNameByIdRequest(board.id, newBoardName).as(BoardDetails.class);
 
-        assertBoardWasCreatedCorrectly(updatedBoard.name, newBoardName);
-        assertJBoardWasCreatedCorrectly(updatedBoard.name, newBoardName);
+        assertBoardIsCreatedCorrectly(updatedBoard.name, newBoardName);
+        assertJBoardIsCreatedCorrectly(updatedBoard.name, newBoardName);
     }
 
     @Test
-    public void UpdateBoardNameToInvalidName() {
+    public void boardNameCannotBeChangedToInvalidName() {
         String boardName = generator.generateRandomName();
         String newBoardName = "";
 

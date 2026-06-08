@@ -10,20 +10,18 @@ import utility.TrelloDataGenerator;
 public class BoardDeletionTest extends BaseTest {
     TrelloDataGenerator generator = new TrelloDataGenerator();
 
-
     @Test
-    public void deleteBoardByValidId(){
+    public void boardCanBeDeletedByValidId(){
         String boardName = generator.generateRandomName();
-
         BoardDetails board = sendCreateBoardRequest(boardName).as(BoardDetails.class);
         Response response = sendDeleteBoardByIdRequest(board.id);
 
-        assertRequestSuccessful(response);
-        assertJRequestSuccessful(response);
+        assertRequestIsSuccessful(response);
+        assertJRequestIsSuccessful(response);
     }
 
-    @Test()
-    public void deleteBoardByInvalidId(){
+    @Test
+    public void boardCannotBeDeletedByInvalidId(){
         String boardId = generator.generateRandomName();
         Response response = sendDeleteBoardByIdRequest(boardId);
 
