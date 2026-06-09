@@ -5,9 +5,10 @@ import utility.BaseTest;
 import utility.TrelloDataGenerator;
 
 import static utility.TrelloBoardAssertions.*;
-import static utility.TrelloRestClient.*;
+import static utility.TrelloRestClient.sendCreateBoardRequest;
+import static utility.TrelloRestClient.sendUpdateBoardNameByIdRequest;
 
-public class BoardUpdateTest  extends BaseTest {
+public class UpdateBoardTest extends BaseTest {
     TrelloDataGenerator generator = new TrelloDataGenerator();
 
     @Test

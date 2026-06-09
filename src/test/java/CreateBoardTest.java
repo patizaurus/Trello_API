@@ -8,7 +8,7 @@ import utility.TrelloDataGenerator;
 import static utility.TrelloBoardAssertions.*;
 import static utility.TrelloRestClient.*;
 
-public class BoardCreationTest extends BaseTest {
+public class CreateBoardTest extends BaseTest {
     TrelloDataGenerator generator = new TrelloDataGenerator();
 
     @DataProvider(name = "random-board-names-and-colors")
@@ -23,7 +23,7 @@ public class BoardCreationTest extends BaseTest {
     }
 
     @Test
-    public void boardWithValidNameIsCorrectlyCreated(){
+    public void boardWithValidNameIsCorrectlyCreated() {
         String boardName = generator.generateRandomName();
         Response response = sendCreateBoardRequest(boardName);
         BoardDetails board = response.as(BoardDetails.class);
@@ -35,7 +35,7 @@ public class BoardCreationTest extends BaseTest {
     }
 
     @Test
-    public void boardWithInvalidNameCannotBeCreated(){
+    public void boardWithInvalidNameCannotBeCreated() {
         Response response = sendCreateBoardRequest("");
 
         assertRequestError(response);
@@ -43,7 +43,7 @@ public class BoardCreationTest extends BaseTest {
     }
 
     @Test
-    public void boardWithTooLongNameCannotBeCreated(){
+    public void boardWithTooLongNameCannotBeCreated() {
         String boardName = generator.generateTooLongName();
         Response response = sendCreateBoardRequest(boardName);
 
@@ -60,7 +60,7 @@ public class BoardCreationTest extends BaseTest {
     }
 
     @Test(dataProvider = "random-board-names-and-colors")
-    public void boardWithValidColorIsCorrectlyCreated(String boardName, String color){
+    public void boardWithValidColorIsCorrectlyCreated(String boardName, String color) {
         Response response = sendCreateBoardWithBackgroundRequest(boardName, color);
         BoardDetails board = response.as(BoardDetails.class);
 
@@ -71,7 +71,7 @@ public class BoardCreationTest extends BaseTest {
     }
 
     @Test(dataProvider = "invalid-board-colors")
-    public void boardWithInvalidColorCannotBeCreated(String color){
+    public void boardWithInvalidColorCannotBeCreated(String color) {
         String boardName = generator.generateRandomName();
         Response response = sendCreateBoardWithBackgroundRequest(boardName, color);
 
@@ -80,7 +80,7 @@ public class BoardCreationTest extends BaseTest {
     }
 
     @Test
-    public void boardWithManyFieldsIsCorrectlyCreated(){
+    public void boardWithManyFieldsIsCorrectlyCreated() {
         BoardDetails board_initial = generator.generateRandomBoard();
         Response response = sendCreateBoardWithManyFieldsRequest(board_initial);
         BoardDetails board_result = response.as(BoardDetails.class);

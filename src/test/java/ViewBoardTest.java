@@ -5,13 +5,14 @@ import utility.BaseTest;
 import utility.TrelloDataGenerator;
 
 import static utility.TrelloBoardAssertions.*;
-import static utility.TrelloRestClient.*;
+import static utility.TrelloRestClient.sendCreateBoardRequest;
+import static utility.TrelloRestClient.sendGetBoardByIdRequest;
 
-public class BoardViewTest extends BaseTest {
+public class ViewBoardTest extends BaseTest {
     TrelloDataGenerator generator = new TrelloDataGenerator();
 
     @Test
-    public void boardCannotBeSelectedByIncorrectId(){
+    public void boardCannotBeSelectedByIncorrectId() {
         String boardId = generator.generateRandomName();
         Response response = sendGetBoardByIdRequest(boardId);
 
@@ -20,7 +21,7 @@ public class BoardViewTest extends BaseTest {
     }
 
     @Test
-    public void boardCanBeSelectedByCorrectId(){
+    public void boardCanBeSelectedByCorrectId() {
         String boardName = generator.generateRandomName();
         BoardDetails board = sendCreateBoardRequest(boardName).as(BoardDetails.class);
         Response response = sendGetBoardByIdRequest(board.id);

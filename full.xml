@@ -3,10 +3,10 @@
 <suite name="full">
     <test name="All Trello tests">
         <classes>
-            <class name="BoardCreationTest"/>
-            <class name="BoardDeletionTest"/>
-            <class name="BoardUpdateTest"/>
-            <class name="BoardViewTest"/>
+            <class name="CreateBoardTest"/>
+            <class name="DeleteBoardTest"/>
+            <class name="UpdateBoardTest"/>
+            <class name="ViewBoardTest"/>
         </classes>
     </test>
 </suite>
