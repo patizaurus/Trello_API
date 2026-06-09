@@ -29,12 +29,12 @@ public class BoardDetails {
         return id;
     }
 
-    public String getName() {
-        return name;
-    }
-
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public void setName(String name) {
@@ -73,15 +73,15 @@ public class BoardDetails {
         this.shortUrl = shortUrl;
     }
 
-    public void setPrefs(Preferences prefs) {
-        this.prefs = prefs;
-    }
-
     public void setLimits(Limits limits) {
         this.limits = limits;
     }
 
     public Preferences getPrefs() {
         return prefs;
+    }
+
+    public void setPrefs(Preferences prefs) {
+        this.prefs = prefs;
     }
 }

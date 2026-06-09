@@ -5,36 +5,34 @@ import utility.BaseTest;
 import utility.TrelloDataGenerator;
 
 import static utility.TrelloBoardAssertions.*;
-import static utility.TrelloRestClient.*;
+import static utility.TrelloRestClient.sendCreateBoardRequest;
+import static utility.TrelloRestClient.sendGetBoardByIdRequest;
 
-public class BoardViewTest extends BaseTest {
+public class ViewBoardTest extends BaseTest {
     TrelloDataGenerator generator = new TrelloDataGenerator();
 
     @Test
-    public void GetBoardByIncorrectId(){
+    public void boardCannotBeSelectedByIncorrectId() {
         String boardId = generator.generateRandomName();
-
         Response response = sendGetBoardByIdRequest(boardId);
 
         assertRequestError(response);
         assertJRequestError(response);
-
     }
 
     @Test
-    public void GetBoardById(){
+    public void boardCanBeSelectedByCorrectId() {
         String boardName = generator.generateRandomName();
-
         BoardDetails board = sendCreateBoardRequest(boardName).as(BoardDetails.class);
         Response response = sendGetBoardByIdRequest(board.id);
         BoardDetails obtainedBoard = response.as(BoardDetails.class);
 
-        assertRequestSuccessful(response);
-        assertJRequestSuccessful(response);
-        assertBoardWasCreatedCorrectly(board.name, obtainedBoard.name);
-        assertJBoardWasCreatedCorrectly(board.name, obtainedBoard.name);
-        assertBoardWasCreatedCorrectly(board.id, obtainedBoard.id);
-        assertBoardWasCreatedCorrectly(board.id, obtainedBoard.id);
+        assertRequestIsSuccessful(response);
+        assertJRequestIsSuccessful(response);
+        assertBoardIsCreatedCorrectly(board.name, obtainedBoard.name);
+        assertJBoardIsCreatedCorrectly(board.name, obtainedBoard.name);
+        assertBoardIsCreatedCorrectly(board.id, obtainedBoard.id);
+        assertBoardIsCreatedCorrectly(board.id, obtainedBoard.id);
     }
 
 }
